@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import { useAiModelMutation } from "@/api/ai/mutateAiModel";
 import { useCan } from "@/hooks/useCan";
-import { Layers, Scale, Star } from "@/icons";
+import { Layers, MessageSquare, Scale, Star } from "@/icons";
 import { openConfirm } from "@/store/useConfirmStore";
 import type { AiModel, AiModelRole } from "@/type/ai";
 import Card from "@/components/ui/Card";
@@ -21,6 +21,7 @@ const ROLE_ICON: Record<AiModelRole, ReactNode> = {
   CHAT_DEFAULT: <Star size={16} />,
   UNIVERSE_REVIEW: <Scale size={16} />,
   MEMORY_SUMMARY: <Layers size={16} />,
+  ANSWER_RECOMMENDATION: <MessageSquare size={16} />,
 };
 
 interface AiModelRoleAssignerProps {

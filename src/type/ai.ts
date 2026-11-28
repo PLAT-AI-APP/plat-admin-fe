@@ -19,8 +19,13 @@ export type AiModelStatus = "AVAILABLE" | "DEPRECATED" | "UNAVAILABLE";
  * - `CHAT_DEFAULT` 모델을 따로 지정하지 않은 대화
  * - `UNIVERSE_REVIEW` 세계관 등록 시 자동으로 도는 심사 AI
  * - `MEMORY_SUMMARY` 대화 기록을 장기기억으로 압축하는 요약
+ * - `ANSWER_RECOMMENDATION` 완성된 답변에 이어질 사용자 발화를 추천하는 모델. 지정이 없으면 추천만 생성되지 않는다
  */
-export type AiModelRole = "CHAT_DEFAULT" | "UNIVERSE_REVIEW" | "MEMORY_SUMMARY";
+export type AiModelRole =
+  | "CHAT_DEFAULT"
+  | "UNIVERSE_REVIEW"
+  | "MEMORY_SUMMARY"
+  | "ANSWER_RECOMMENDATION";
 
 /** 카탈로그 상의 모델. 운영 설정과 무관한 원본 정보다. */
 export interface AiModelCatalogItem {
