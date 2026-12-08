@@ -96,7 +96,7 @@ export const PERMISSION_RESOURCES: Record<PermissionResource, ResourceDef> = {
   },
   mainExposure: {
     label: "홈 편성",
-    description: "배너 · 오늘의 PICK · 공식 맛보기 · 에셋 추천",
+    description: "배너 · 오늘의 PICK · 에셋 추천",
     actions: ["read", "write", "delete"],
   },
   character: {
@@ -107,7 +107,7 @@ export const PERMISSION_RESOURCES: Record<PermissionResource, ResourceDef> = {
   officialAccount: {
     /*
       캐릭터 권한과 따로 뗀다. 계정 하나를 지정하면 그 계정이 가진 세계관 전부가
-      한 번에 공식이 되고, 메인 '공식 맛보기'에 실릴 후보도 그만큼 바뀐다.
+      한 번에 공식이 된다.
       캐릭터 한 건을 고치는 일과 같은 무게로 둘 수 없다.
     */
     label: "공식 계정",

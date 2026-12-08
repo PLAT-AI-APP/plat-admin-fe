@@ -23,12 +23,6 @@ interface AddHomeSectionVariables {
   targetId: string;
 }
 
-interface ChangeScenarioVariables {
-  homeSectionId: string;
-  /** null이면 지정을 해제한다. 무엇을 대신 보여 줄지는 앱이 정한다. */
-  scenarioId: string | null;
-}
-
 /**
  * 편성 등록 훅입니다. 섹션 맨 뒤에 붙습니다.
  *
@@ -76,36 +70,6 @@ export const useHomeSectionRemoveMutation = (
     },
     onSuccess: () => {
       showAppToast("success", "편성에서 뺐습니다.");
-    },
-    onSettled: () => {
-      queryClient.invalidateQueries({ queryKey: homeSectionListKey(section, language) });
-    },
-  });
-};
-
-/**
- * 맛보기 회차 지정 · 해제 훅입니다.
- *
- * **편성을 지웠다 다시 넣지 않습니다.** 그러면 회차만 바꿨는데 순서가 맨 뒤로
- * 밀립니다. 서버도 회차만 바꾸는 길을 따로 두고 있습니다.
- */
-export const useHomeSectionScenarioMutation = (
-  section: HomeSectionKey,
-  language: ServiceLanguage,
-) => {
-  const queryClient = useQueryClient();
-
-  return useMutation<void, AppError, ChangeScenarioVariables>({
-    mutationFn: async ({ homeSectionId, scenarioId }) => {
-      await liveAxios.patch(`/home-sections/${homeSectionId}/scenario`, {
-        scenarioId,
-      });
-    },
-    onSuccess: (_, { scenarioId }) => {
-      showAppToast(
-        "success",
-        scenarioId ? "맛보기 회차를 지정했습니다." : "맛보기 회차를 해제했습니다.",
-      );
     },
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: homeSectionListKey(section, language) });
