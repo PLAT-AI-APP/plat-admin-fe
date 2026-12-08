@@ -107,7 +107,6 @@
 | | 결제·노트 | 결제 내역 | `/billing/payments` | 결제 장부 · 환불 관리 · 보존 열람을 결제 한 건 기준으로 합친 화면 · 상세 `/billing/payments/[orderId]` |
 | | | 상품·가격 | `/billing/products` | |
 | | | 노트 요금 | `/billing/pricing` | 탭 — 채팅 요금 · 모델별 요금(단가 · 캐시 비율 · 판매 배수) · 고정 지급·차감(정책 9개) |
-| | | 응답 형식 | `/ai/response-formats` | 형식이 곧 그 턴의 가격대 · `creditPolicy:*` |
 | | | 노트 수동 조정 | `/billing/credit-adjustments` | 단건 조정(상한 100,000) · 일괄 지급(멱등키) |
 | | | AI 원가·매출 | `/ai/costs` | 제공사 원가와 노트 매출 |
 | | 크리에이터 수익 | 크리에이터 수익 | `/earnings/creators` | 상세 `/earnings/creators/[accountId]` · 동결 · 차감 |

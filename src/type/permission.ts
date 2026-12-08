@@ -228,9 +228,9 @@ export const PERMISSION_RESOURCES: Record<PermissionResource, ResourceDef> = {
     isSensitive: true,
   },
   creditPolicy: {
-    /* 노트 가격을 정하는 일은 모두 여기다. 응답 형식도 그 턴의 가격대라 같은 권한으로 연다. */
+    /* 노트 가격을 정하는 일은 모두 여기다. */
     label: "노트 요금",
-    description: "채팅 요금 · 모델별 요금 · 응답 형식 · 고정 지급 · 차감 기준",
+    description: "채팅 요금 · 모델별 요금 · 고정 지급 · 차감 기준",
     actions: ["read", "write"],
     isSensitive: true,
   },

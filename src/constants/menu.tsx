@@ -354,13 +354,6 @@ export const ADMIN_MENU: AdminMenuGroup[] = [
         icon: <Coin size={SUB_ICON_SIZE} />,
       },
       {
-        /* 형식이 곧 그 턴의 가격대라 요금 옆에 둔다. 경로는 예전 그대로다. */
-        label: "응답 형식",
-        href: "/ai/response-formats",
-        permission: "creditPolicy:read",
-        icon: <MessageSquare size={SUB_ICON_SIZE} />,
-      },
-      {
         label: "노트 수동 조정",
         href: "/billing/credit-adjustments",
         permission: "creditAdjustment:read",
