@@ -72,7 +72,7 @@ const OfficialAccountManager = () => {
       title: "공식 지정을 해제할까요?",
       description: `'${account.nickname}'의 세계관 ${account.universeCount}건에서 공식 표시가 사라집니다.`,
       warning:
-        "메인 노출의 '공식 캐릭터 맛보기' 후보에서도 함께 빠집니다. 세계관 자체는 삭제되지 않습니다. 인수한 캐릭터를 운영 중인 계정은 해제할 수 없습니다.",
+        "세계관 자체는 삭제되지 않습니다. 인수한 캐릭터를 운영 중인 계정은 해제할 수 없습니다.",
       confirmText: "해제",
       tone: "danger",
       onConfirm: () => releaseMutation.mutateAsync(account.userId),
@@ -183,8 +183,8 @@ const OfficialAccountManager = () => {
   return (
     <>
       <Alert tone="info" title="공식 여부는 캐릭터가 아니라 계정에 붙습니다.">
-        여기에 등록한 유저의 크리에이터가 만든 세계관이 <b>공식</b>으로 표시되고,
-        메인 &apos;공식 캐릭터 맛보기&apos; 후보가 됩니다. 서버는 조회할 때마다 이
+        여기에 등록한 유저의 크리에이터가 만든 세계관이 <b>공식</b>으로 표시됩니다.
+        서버는 조회할 때마다 이
         목록으로 다시 판정하므로, 계정을 해제하면 해당 세계관의 공식 표시가 즉시
         사라집니다. (배포 없이 이 화면에서 바로 반영됩니다.)
       </Alert>

@@ -7,7 +7,7 @@ import type {
 /**
  * 메인 섹션 편성 설정.
  *
- * 세 화면(오늘의 PICK / 공식 캐릭터 맛보기 / 에셋 추천)은
+ * 두 화면(오늘의 PICK / 에셋 추천)은
  * 동일한 "세계관 편성" 화면이며 아래 설정값만 다르다.
  *
  * **최대 개수는 언어 하나당 개수다.** 목록 자체가 언어별로 따로 있어,
@@ -21,29 +21,16 @@ export const HOME_SECTION_CONFIG: Record<HomeSectionKey, HomeSectionConfig> = {
     section: "TODAY_PICK",
     label: "오늘의 PICK",
     maxCount: 10,
-    officialOnly: false,
     defaultOrder: "CREATED_DESC",
     serverSection: {
       path: "GET /home/today-pick",
       rule: "홈 상단에서 편성한 순서대로 카드로 노출됩니다.",
     },
   },
-  OFFICIAL_PREVIEW: {
-    section: "OFFICIAL_PREVIEW",
-    label: "공식 캐릭터 맛보기",
-    maxCount: 3,
-    officialOnly: true,
-    defaultOrder: "CHAT_DESC",
-    serverSection: {
-      path: "GET /home/official-preview",
-      rule: "세계관의 시나리오 맛보기까지 함께 실리는 섹션입니다.",
-    },
-  },
   ASSET_PREVIEW: {
     section: "ASSET_PREVIEW",
     label: "에셋 추천",
     maxCount: 3,
-    officialOnly: false,
     defaultOrder: "LIKE_DESC",
     serverSection: {
       path: "GET /home/asset-preview",
