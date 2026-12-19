@@ -6,6 +6,7 @@ import {
   useChatBillingPoliciesQuery,
 } from "@/api/billing/chatBilling";
 import { formatDateTime } from "@/lib/dayjs";
+import { formatWithCommas } from "@/lib/utils";
 import { useHasPermission } from "@/store/useAdminStore";
 import { openConfirm } from "@/store/useConfirmStore";
 import type { ChatBillingPolicy, ChatBillingPolicyValues } from "@/type/chatBilling";
@@ -32,6 +33,10 @@ const POLICY_FIELDS = [
   { key: "opsBps", label: "운영비", unit: "%", toInput: bpsToPercent, fromInput: percentToBps },
   { key: "targetMarginBps", label: "목표 이익률", unit: "%", toInput: bpsToPercent, fromInput: percentToBps },
   { key: "inputSafetyBps", label: "입력 안전계수", unit: "배", toInput: (v: number) => String(v / 10_000), fromInput: (v: string) => Math.round(Number(v) * 10_000) },
+  { key: "minInputTokens", label: "최저 노트 입력", unit: "토큰", toInput: (v: number) => String(v), fromInput: (v: string) => Math.round(Number(v)) },
+  { key: "minOutputTokens", label: "최저 노트 출력", unit: "토큰", toInput: (v: number) => String(v), fromInput: (v: string) => Math.round(Number(v)) },
+  { key: "refInputTokens", label: "예상 노트 입력", unit: "토큰", toInput: (v: number) => String(v), fromInput: (v: string) => Math.round(Number(v)) },
+  { key: "refOutputTokens", label: "예상 노트 출력", unit: "토큰", toInput: (v: number) => String(v), fromInput: (v: string) => Math.round(Number(v)) },
 ] as const;
 
 type PolicyKey = (typeof POLICY_FIELDS)[number]["key"];
@@ -45,6 +50,7 @@ const HISTORY_COLUMNS: TableColumn<ChatBillingPolicy>[] = [
   { key: "opsBps", header: "운영비", align: "right", numeric: true, render: (row) => `${row.opsBps / 100}%` },
   { key: "targetMarginBps", header: "목표 이익", align: "right", numeric: true, render: (row) => `${row.targetMarginBps / 100}%` },
   { key: "priceMultiplier", header: "k", align: "right", numeric: true, render: (row) => row.priceMultiplier.toFixed(4) },
+  { key: "minTokens", header: "최저 입력/출력", align: "right", numeric: true, render: (row) => `${formatWithCommas(row.minInputTokens)}/${formatWithCommas(row.minOutputTokens)}` },
   { key: "memo", header: "사유", render: (row) => <TableCellStack primary={row.memo ?? "-"} secondary={row.changedByName ?? undefined} /> },
 ];
 
@@ -132,6 +138,7 @@ const ChatBillingPolicyManager = () => {
           <p className="mt-4 body-6 text-font-2">
             노트 = max(1, 올림(청구원가 × k ÷ 노트 기준가)). 청구원가는 입력을 모델별 평균 캐시 비율로 매긴 원가이고, 모델마다 k를
             덮어쓸 수 있습니다(AI 모델 관리). 1노트는 원가 약 {(current.noteBasePrice / current.priceMultiplier).toFixed(2)}원어치입니다.
+            최저 노트와 예상 노트는 각 입력·출력 토큰 한 턴을 모델 단가로 매긴 값이고, 한 턴은 최저 노트보다 적게 받지 않습니다.
           </p>
         </Card>
       )}

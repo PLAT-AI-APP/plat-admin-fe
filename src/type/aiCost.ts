@@ -58,8 +58,6 @@ export interface AiCostReport {
   purposes: { purpose: AiCostPurpose; cost: AiCost }[];
   /** model 이 null 이면 모델을 기록하기 전 정산 */
   models: { model: string | null; cost: AiCost }[];
-  /** 채팅 응답 형식별(채팅 턴만). responseFormat 이 null 이면 형식을 기록하기 전 정산 */
-  formats: { responseFormat: string | null; cost: AiCost }[];
   /** 원가가 큰 순 20명. 닉네임·상태는 지금 값 */
   topUsers: {
     userId: string;

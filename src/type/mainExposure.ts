@@ -3,12 +3,11 @@ import type { ServiceLanguage } from "./language";
 /**
  * 메인 화면 섹션.
  *
- * **값은 서버 `HomeSection` enum과 같아야 한다.** 세 섹션 모두 "메인 화면에
- * 노출할 세계관"을 고르는 곳이며, 최대 개수와 후보 필터만 다르다.
+ * **값은 서버 `HomeSection` enum과 같아야 한다.** 두 섹션 모두 "메인 화면에
+ * 노출할 세계관"을 고르는 곳이며, 최대 개수와 기본 정렬만 다르다.
  */
 export type HomeSectionKey =
   | "TODAY_PICK"
-  | "OFFICIAL_PREVIEW"
   | "ASSET_PREVIEW";
 
 /**
@@ -24,8 +23,6 @@ export interface HomeSectionConfig {
   label: string;
   /** 편성할 수 있는 최대 세계관 수. **언어 하나당 개수다.** */
   maxCount: number;
-  /** 후보 목록을 공식 계정의 세계관으로 제한할지 여부 */
-  officialOnly: boolean;
   /** 후보 목록 기본 정렬. 서버 `UniverseOrderBy` 값이다. */
   defaultOrder: "CREATED_DESC" | "CHAT_DESC" | "LIKE_DESC";
   /**
@@ -55,15 +52,6 @@ export interface HomeSectionItem {
   targetName: string;
   profileImageFileId: string | null;
   sortOrder: number;
-  /**
-   * 맛보기로 실을 회차.
-   *
-   * **`OFFICIAL_PREVIEW`에서만 쓴다.** 세계관만 고르면 앱이 어느 회차를 실어야
-   * 할지 알 수 없어 운영이 직접 지목한다. 아직 고르지 않았으면 null이다.
-   */
-  scenarioId: string | null;
-  /** 회차 제목. 그 언어 번역이 없으면 한국어, 그것도 없으면 "n화"로 온다. */
-  scenarioTitle: string | null;
   /**
    * 지금 실제로 앱에 나가는가.
    *

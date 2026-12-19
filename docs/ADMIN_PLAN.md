@@ -87,7 +87,6 @@
 | | 콘텐츠 | 세계관 | `/universes` | 상세 `/universes/[universeId]` |
 | | | 해시태그 | `/universes/hashtags` | 유저는 여기 등록된 태그만 사용 · 유저 제안 처리 |
 | | | 홈 편성 | `/main-exposure` | 탭 — 배너 · 오늘의 PICK(언어별 최대 10개) |
-| | | 공식 캐릭터 맛보기 | `/main-exposure/official-pick` | **감춤**(`hidden`) · 언어별 최대 3개 |
 | | | 에셋 추천 | `/main-exposure/asset-pick` | **감춤**(`hidden`) · 언어별 최대 3개 |
 | | | 캐릭터 | `/universes/characters` | **MOCK** · 상세 `/universes/characters/[characterId]` |
 | | 검수·신고 | 신고 | `/community/reports` | 대상별 케이스 · 상세 `/community/reports/[caseId]` |
@@ -108,7 +107,6 @@
 | | 결제·노트 | 결제 내역 | `/billing/payments` | 결제 장부 · 환불 관리 · 보존 열람을 결제 한 건 기준으로 합친 화면 · 상세 `/billing/payments/[orderId]` |
 | | | 상품·가격 | `/billing/products` | |
 | | | 노트 요금 | `/billing/pricing` | 탭 — 채팅 요금 · 모델별 요금(단가 · 캐시 비율 · 판매 배수) · 고정 지급·차감(정책 9개) |
-| | | 응답 형식 | `/ai/response-formats` | 형식이 곧 그 턴의 가격대 · `creditPolicy:*` |
 | | | 노트 수동 조정 | `/billing/credit-adjustments` | 단건 조정(상한 100,000) · 일괄 지급(멱등키) |
 | | | AI 원가·매출 | `/ai/costs` | 제공사 원가와 노트 매출 |
 | | 크리에이터 수익 | 크리에이터 수익 | `/earnings/creators` | 상세 `/earnings/creators/[accountId]` · 동결 · 차감 |
@@ -268,7 +266,6 @@ MVP 범위여도 아직 목업이면 배지가 붙고, 실연동되면 뗀다. 2
 |---|---|---|---|
 | 배너 | 배너 관리 | `/main-banners` | `GET /home/banners` |
 | 홈 편성 | 오늘의 PICK | `/home-sections` (`TODAY_PICK`) | `GET /home/today-pick` |
-| | 공식 캐릭터 맛보기 (감춤) | `/home-sections` (`OFFICIAL_PREVIEW`) | 없음 |
 | | 에셋 추천 (감춤) | `/home-sections` (`ASSET_PREVIEW`) | 없음 |
 
 **모든 목록은 언어별로 따로다.** 앱이 언어를 붙여 가져가는 목록이 곧 한 칸이라,
@@ -298,16 +295,15 @@ MVP 범위여도 아직 목업이면 배지가 붙고, 실연동되면 뗀다. 2
 
 ### 4.2 홈 편성 — 공통 전제
 
-오늘의 PICK · 공식 캐릭터 맛보기 · 에셋 추천은 **같은 "세계관 편성" 화면**이다.
+오늘의 PICK · 에셋 추천은 **같은 "세계관 편성" 화면**이다.
 `src/components/universe/HomeSectionBoard.tsx` 하나를 공유하고, 섹션별로 다른 값
-(최대 개수 · 후보 필터 · 기본 정렬 · 앱에서 나가는 자리)은 `src/constants/mainExposure.ts`의
+(최대 개수 · 기본 정렬 · 앱에서 나가는 자리)은 `src/constants/mainExposure.ts`의
 `HOME_SECTION_CONFIG`에 둔다. 키는 서버 `HomeSection` enum 값을 그대로 쓴다.
 
-| 섹션 키 | 최대 개수(언어당) | 후보 필터 | 기본 정렬 |
-|---|---|---|---|
-| `TODAY_PICK` | 10 | — | `CREATED_DESC` |
-| `OFFICIAL_PREVIEW` | 3 | 공식 계정의 세계관만(`officialOnly`) | `CHAT_DESC` |
-| `ASSET_PREVIEW` | 3 | — | `LIKE_DESC` |
+| 섹션 키 | 최대 개수(언어당) | 기본 정렬 |
+|---|---|---|
+| `TODAY_PICK` | 10 | `CREATED_DESC` |
+| `ASSET_PREVIEW` | 3 | `LIKE_DESC` |
 
 - **누르는 즉시 저장된다.** 서버가 등록(POST) · 해제(DELETE)는 한 건씩, 순서(PATCH `/order`)만
   섹션 · 언어 전체로 받는다. 화면에서 "저장" 하나로 묶으면 중간에 실패했을 때 서버와 화면이
@@ -317,24 +313,14 @@ MVP 범위여도 아직 목업이면 배지가 붙고, 실연동되면 뗀다. 2
 - 슬롯이 다 차면 추가 버튼을 막는다.
 - 세계관 선택은 `src/components/universe/UniversePickerModal.tsx`를 쓴다.
 
-### 4.3 공식 캐릭터 맛보기 `/main-exposure/official-pick` (감춤)
-
-- **공식** 세계관 언어당 **최대 3개**.
-- 후보는 `officialOnly`로 좁힌다. 공식 여부는 세계관에 저장된 값이 아니라 **소유
-  크리에이터가 공식 계정으로 지정되어 있는지**로 계산된다(→ 5.5). 후보가 비면 세계관을 찾을
-  것이 아니라 `유저/크리에이터 > 공식 계정`(`/users/official`)에 계정이 등록되어 있는지 먼저 본다.
-- 이 섹션만 **맛보기 회차(`scenarioId`)를 지목한다**(`PATCH /home-sections/{id}/scenario`,
-  `src/components/universe/ScenarioPickerModal.tsx`). 세계관만 고르면 앱이 어느 회차를 실어야
-  할지 알 수 없어서다.
-
-### 4.4 에셋 추천 `/main-exposure/asset-pick` (감춤)
+### 4.3 에셋 추천 `/main-exposure/asset-pick` (감춤)
 
 - 세계관 언어당 **최대 3개**. 에셋을 크게 보여 주는 섹션이라 대표 이미지와 에셋이 잘 갖춰진
   세계관을 고른다.
 - MVP의 앱 `GET /home/asset-preview`는 편성 행이 아니라 실시간 대화량 순위로 3편을 고른다.
   그래서 여기서 담은 목록은 지금 어디에도 나가지 않는다.
 
-### 4.5 어드민이 먼저 만들고, 메인 서버가 가져다 쓴다
+### 4.4 어드민이 먼저 만들고, 메인 서버가 가져다 쓴다
 
 **운영 데이터의 원본은 어드민이다.** 배너 이미지도, 메인에 무엇을 걸지도 여기서
 등록해야 메인 서버(`plat-be`)가 가져가 앱에 뿌린다. 섹션이 앱에서 잠시 내려가 읽는 경로가
@@ -423,7 +409,6 @@ MVP 범위여도 아직 목업이면 배지가 붙고, 실연동되면 뗀다. 2
 | GET | `/home-sections?section=&language=` | 편성 목록 |
 | POST | `/home-sections` | 편성 등록 (한 건씩, 맨 뒤에 붙는다) |
 | DELETE | `/home-sections/{homeSectionId}` | 편성 해제 |
-| PATCH | `/home-sections/{homeSectionId}/scenario` | 맛보기 회차 지정 · 해제 (`OFFICIAL_PREVIEW`만) |
 | PATCH | `/home-sections/order` | 편성 순서 저장 (섹션 · 언어 전체) |
 
 - 배너 순서는 **그 언어의 배너 전체를 보내야 한다.** 개수가 어긋나면 서버가 400으로 거절한다.
@@ -872,7 +857,7 @@ src/
 │  ├─ ui/                 # Button, Input, Table, Modal, ImageUploadField ...
 │  ├─ layout/             # Sidebar, Header, PageHeader, CommandPalette, PendingBell
 │  ├─ domain/             # AuthGuard, PermissionGate, RoutePermissionGate, LanguageScopeTabs ...
-│  ├─ universe/           # HomeSectionBoard, UniversePickerModal, ScenarioPickerModal ...
+│  ├─ universe/           # HomeSectionBoard, UniversePickerModal ...
 │  ├─ billing/            # PaymentRecordDetailModal
 │  ├─ comment/            # CommentHiddenReason
 │  └─ chart/              # Sparkline

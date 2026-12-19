@@ -8,7 +8,7 @@ import BannerManager from "./banners/_components/BannerManager";
  * 홈 편성. 배너와 오늘의 PICK 을 탭으로 합쳤다 — 둘 다 앱 홈에 무엇을 걸지 정하는 일이다.
  *
  * 배너 순서는 저장 전 초안을 들고 있어, 저장하지 않고 탭을 옮기면 초안이 사라진다(화면 안 경고가 그대로 남는다).
- * 감춘 두 편성(공식 캐릭터 맛보기 · 에셋 추천)은 섹션이 돌아오면 여기 탭으로 붙인다.
+ * 감춘 에셋 추천은 섹션이 돌아오면 여기 탭으로 붙인다.
  */
 export default function HomeExposurePage() {
   return (

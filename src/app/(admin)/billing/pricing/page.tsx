@@ -26,7 +26,7 @@ export default function NotePricingPage() {
             label: "모델별 요금",
             value: "models",
             description:
-              "모델마다 단가 · 평균 캐시 비율 · 판매 배수를 정합니다. 응답 형식별 예상 노트로 그 턴의 가격대를 확인합니다.",
+              "모델마다 단가 · 평균 캐시 비율 · 판매 배수를 정합니다. 예상 노트로 그 턴의 가격대를 확인합니다.",
             content: <ModelPricingManager />,
           },
           {
