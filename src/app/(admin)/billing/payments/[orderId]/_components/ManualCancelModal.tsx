@@ -50,7 +50,8 @@ const ManualCancelModal = ({
   const canSubmit = current.pgCancelNo.trim().length > 0;
 
   const cancelAmount =
-    order?.refunds.find((refund) => refund.status === "FAILED")?.refundAmount ??
+    order?.refunds.find((refund) => ["FAILED", "PROCESSING"].includes(refund.status))
+      ?.refundAmount ??
     order?.amount ??
     0;
 
