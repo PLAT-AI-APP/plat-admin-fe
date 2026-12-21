@@ -27,8 +27,6 @@ interface UniversePickerModalProps {
   pickedUniverseIds: string[];
   /** 이번 선택에서 추가로 고를 수 있는 최대 개수. 단일 선택이면 1 */
   selectableCount: number;
-  /** 후보 목록을 공식 계정의 세계관으로 제한할지 여부 */
-  officialOnly?: boolean;
   defaultOrder?: UniverseOrder;
   /**
    * 어느 언어 목록에 넣을 세계관을 고르는지.
@@ -45,8 +43,8 @@ const PAGE_SIZE = 8;
 /**
  * 세계관 선택 모달.
  *
- * 오늘의 PICK · 공식 캐릭터 맛보기 · 에셋 추천이 모두 이 모달을 공유하고,
- * `selectableCount` · `officialOnly` · `language`만 다르게 넘긴다.
+ * 오늘의 PICK · 에셋 추천이 이 모달을 공유하고,
+ * `selectableCount` · `language`만 다르게 넘긴다.
  *
  * **후보는 앱에 나갈 수 있는 세계관으로 좁힌다**(승인 · 공개 · 활성). 고를 수
  * 없는 것을 목록에 두면 편성해 놓고도 앱에서는 그 자리가 비어, 원인을 한참
@@ -58,7 +56,6 @@ const UniversePickerModal = ({
   onConfirm,
   pickedUniverseIds,
   selectableCount,
-  officialOnly = false,
   defaultOrder = "CREATED_DESC",
   language,
 }: UniversePickerModalProps) => {
@@ -72,7 +69,6 @@ const UniversePickerModal = ({
     page,
     size: PAGE_SIZE,
     keyword,
-    officialOnly,
     // 앱에 못 나가는 세계관은 애초에 고를 수 없게 한다. 콘텐츠 검수 미승인은 목록 필터가 없어 거르지 못한다.
     status: "ACTIVE",
     moderationStatus: "CLEAR",
@@ -165,11 +161,7 @@ const UniversePickerModal = ({
           <EmptyState
             icon={<Globe size={40} />}
             title="선택할 수 있는 세계관이 없습니다."
-            description={
-              officialOnly
-                ? "공식 계정으로 지정된 크리에이터의 공개 세계관만 후보가 됩니다. 유저/크리에이터 > 공식 계정에서 계정을 먼저 등록하세요."
-                : "운영 제한 · 비공개 · 비활성 세계관은 앱에 나갈 수 없어 후보에서 빠집니다."
-            }
+            description="운영 제한 · 비공개 · 비활성 세계관은 앱에 나갈 수 없어 후보에서 빠집니다."
           />
         )}
 

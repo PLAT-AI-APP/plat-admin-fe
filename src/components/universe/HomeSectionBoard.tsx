@@ -15,10 +15,9 @@ import {
   useHomeSectionAddMutation,
   useHomeSectionRemoveMutation,
   useHomeSectionReorderMutation,
-  useHomeSectionScenarioMutation,
 } from "@/api/main-exposure/mutateHomeSection";
 import { HOME_SECTION_CONFIG } from "@/constants/mainExposure";
-import { Grip, MessageSquare, Plus, Star, Trash } from "@/icons";
+import { Grip, Plus, Star, Trash } from "@/icons";
 import { resolveImageUrl } from "@/lib/imageUrl";
 import { cn, reorder } from "@/lib/utils";
 import type { AdminUniverseListItem } from "@/type/character";
@@ -35,7 +34,6 @@ import EntityImage from "@/components/ui/EntityImage";
 import IconButton from "@/components/ui/IconButton";
 import Skeleton from "@/components/ui/Skeleton";
 import LanguageScopeTabs from "@/components/domain/LanguageScopeTabs";
-import ScenarioPickerModal from "./ScenarioPickerModal";
 import UniversePickerModal from "./UniversePickerModal";
 
 interface HomeSectionBoardProps {
@@ -47,9 +45,9 @@ interface HomeSectionBoardProps {
 /**
  * 메인 노출 편성 공통 보드.
  *
- * 오늘의 PICK / 공식 캐릭터 맛보기 / 에셋 추천은 모두
+ * 오늘의 PICK / 에셋 추천은 모두
  * "메인에 노출할 세계관을 고르는" 동일한 화면이므로 이 컴포넌트를 공유하고,
- * 최대 개수와 후보 필터만 `HOME_SECTION_CONFIG`에서 가져온다.
+ * 최대 개수와 기본 정렬만 `HOME_SECTION_CONFIG`에서 가져온다.
  *
  * **목록은 언어마다 따로다.** 앱이 `?lang=EN`으로 가져가는 목록이 곧 한 칸이라,
  * 후보도 순서도 언어별로 관리한다.
@@ -78,19 +76,6 @@ const HomeSectionBoard = ({ section, guide }: HomeSectionBoardProps) => {
   );
   const { mutate: saveOrder, isPending: isReordering } =
     useHomeSectionReorderMutation(section, language);
-  const { mutate: changeScenario } = useHomeSectionScenarioMutation(
-    section,
-    language,
-  );
-
-  /*
-    맛보기 회차를 고르는 중인 편성.
-
-    회차는 세계관마다 다르므로 어느 줄에서 열었는지를 들고 있어야 한다.
-    `OFFICIAL_PREVIEW`에서만 쓴다 — 다른 섹션은 서버가 회차를 받지 않는다.
-  */
-  const [scenarioTarget, setScenarioTarget] = useState<HomeSectionItem>();
-  const canPickScenario = section === "OFFICIAL_PREVIEW";
 
   /*
     드래그 중에만 쓰는 낙관적 순서.
@@ -116,16 +101,6 @@ const HomeSectionBoard = ({ section, guide }: HomeSectionBoardProps) => {
   const handleChangeLanguage = (next: ServiceLanguage) => {
     setDraftOrder(undefined);
     setLanguage(next);
-  };
-
-  const handleConfirmScenario = (nextScenarioId: string | null) => {
-    if (!scenarioTarget) return;
-
-    changeScenario({
-      homeSectionId: scenarioTarget.homeSectionId,
-      scenarioId: nextScenarioId,
-    });
-    setScenarioTarget(undefined);
   };
 
   const handleAdd = (universes: AdminUniverseListItem[]) => {
@@ -326,36 +301,7 @@ const HomeSectionBoard = ({ section, guide }: HomeSectionBoardProps) => {
                             <p className="caption-3 mt-0.5 text-font-disabled tabular-nums">
                               #{item.targetId}
                             </p>
-
-                            {/*
-                              맛보기에 실릴 회차. 고르지 않았다는 사실도 같은
-                              자리에 적는다 — 빈 칸으로 두면 "안 골랐다"가
-                              "회차가 없다"로 읽힌다.
-                            */}
-                            {canPickScenario && (
-                              <p className="body-6 mt-1 truncate text-font-2">
-                                맛보기 회차 ·{" "}
-                                {item.scenarioTitle ? (
-                                  item.scenarioTitle
-                                ) : (
-                                  <span className="text-warning">
-                                    지정 안 함 (앱이 고릅니다)
-                                  </span>
-                                )}
-                              </p>
-                            )}
                           </div>
-
-                          {canPickScenario && canWrite && (
-                            <Button
-                              variant="secondary"
-                              size="sm"
-                              leftIcon={<MessageSquare size={14} />}
-                              onClick={() => setScenarioTarget(item)}
-                            >
-                              회차 {item.scenarioId ? "변경" : "선택"}
-                            </Button>
-                          )}
 
                           {/* 어느 줄이 문제인지 목록에서 바로 짚을 수 있게 사유를 행에 붙인다. */}
                           {!item.exposed && (
@@ -386,28 +332,12 @@ const HomeSectionBoard = ({ section, guide }: HomeSectionBoardProps) => {
         )}
       </Card>
 
-      {/*
-        줄이 바뀌면 모달을 새로 만든다. 앞서 고른 값이 남아 다른 세계관의
-        회차가 선택된 채로 열리지 않게 한다.
-      */}
-      <ScenarioPickerModal
-        key={`${scenarioTarget?.homeSectionId}-${scenarioTarget?.scenarioId}`}
-        isOpen={Boolean(scenarioTarget)}
-        onClose={() => setScenarioTarget(undefined)}
-        universeId={scenarioTarget?.targetId ?? null}
-        universeName={scenarioTarget?.targetName ?? ""}
-        scenarioId={scenarioTarget?.scenarioId ?? null}
-        onConfirm={handleConfirmScenario}
-        language={language}
-      />
-
       <UniversePickerModal
         isOpen={isPickerOpen}
         onClose={() => setIsPickerOpen(false)}
         onConfirm={handleAdd}
         pickedUniverseIds={pickedUniverseIds}
         selectableCount={Math.max(remainingCount, 0)}
-        officialOnly={config.officialOnly}
         defaultOrder={config.defaultOrder}
         language={language}
       />

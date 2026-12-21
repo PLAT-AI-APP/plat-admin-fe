@@ -148,24 +148,17 @@ export const ADMIN_MENU: AdminMenuGroup[] = [
         icon: <Hash size={SUB_ICON_SIZE} />,
       },
       {
-        /* 배너와 오늘의 PICK 을 탭으로 합쳤다. 감춘 두 편성(공식 캐릭터 맛보기 · 에셋 추천)은 섹션이 돌아오면 탭으로 붙인다. */
+        /* 배너와 오늘의 PICK 을 탭으로 합쳤다. 감춘 에셋 추천은 섹션이 돌아오면 탭으로 붙인다. */
         label: "홈 편성",
         href: "/main-exposure",
         permission: "mainExposure:read",
         icon: <Star size={SUB_ICON_SIZE} />,
       },
       /*
-       * 아래 둘은 MVP 에서 홈 섹션이 내려가 편성 결과가 어디에도 나가지 않는다. 편성 화면을 열어 두면
+       * 아래는 MVP 에서 홈 섹션이 내려가 편성 결과가 어디에도 나가지 않는다. 편성 화면을 열어 두면
        * 운영자가 담아 놓고 왜 안 보이는지 찾게 되므로 메뉴에서만 감춘다. 자세한 배경은
        * plat-be `docs/decisions/004-mvp-home-section-scope.md` 참고.
        */
-      {
-        label: "공식 캐릭터 맛보기",
-        href: "/main-exposure/official-pick",
-        permission: "mainExposure:read",
-        icon: <Crown size={SUB_ICON_SIZE} />,
-        hidden: true,
-      },
       {
         label: "에셋 추천",
         href: "/main-exposure/asset-pick",
@@ -359,13 +352,6 @@ export const ADMIN_MENU: AdminMenuGroup[] = [
         href: "/billing/pricing",
         permission: "creditPolicy:read",
         icon: <Coin size={SUB_ICON_SIZE} />,
-      },
-      {
-        /* 형식이 곧 그 턴의 가격대라 요금 옆에 둔다. 경로는 예전 그대로다. */
-        label: "응답 형식",
-        href: "/ai/response-formats",
-        permission: "creditPolicy:read",
-        icon: <MessageSquare size={SUB_ICON_SIZE} />,
       },
       {
         label: "노트 수동 조정",

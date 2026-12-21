@@ -10,8 +10,8 @@ import type {
 import { SERVICE_LANGUAGES, type ServiceLanguage } from "@/type/language";
 
 /**
- * 실서버(plat-admin) 메인 섹션 편성 조회. 오늘의 PICK · 공식 캐릭터 맛보기 · 에셋
- * 추천이 공유한다. 편성 변경은 `mutateHomeSection.ts`에 있다.
+ * 실서버(plat-admin) 메인 섹션 편성 조회. 오늘의 PICK · 에셋 추천이
+ * 공유한다. 편성 변경은 `mutateHomeSection.ts`에 있다.
  */
 
 /** 캐시 키. 섹션 · 언어 한 칸이 곧 하나의 목록이다. 변경 훅이 같은 키로 무효화한다. */
@@ -29,8 +29,6 @@ interface HomeSectionItemResponse {
   targetName: string;
   profileImageId: string | null;
   sortOrder: number;
-  scenarioId: string | null;
-  scenarioTitle: string | null;
   /** 편성돼 있어도 대상이 삭제 · 비공개 · 심사 미통과면 앱에 나가지 않는다. */
   exposed: boolean;
   hiddenReason: string | null;
@@ -43,8 +41,6 @@ const toItem = (item: HomeSectionItemResponse): HomeSectionItem => ({
   targetName: item.targetName,
   profileImageFileId: item.profileImageId,
   sortOrder: item.sortOrder,
-  scenarioId: item.scenarioId,
-  scenarioTitle: item.scenarioTitle,
   exposed: item.exposed,
   hiddenReason: item.hiddenReason,
 });

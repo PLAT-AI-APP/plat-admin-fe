@@ -276,7 +276,7 @@ export const PAYMENT_ANOMALY_GUIDE: Record<PaymentAnomalyType, string> = {
   PG_MISMATCH:
     "우리는 결제창 만료로 닫았는데 PG는 승인했습니다. 돈만 빠지고 노트는 안 나간 상태입니다. 결제를 살리려면 'PG 승인 인정'으로 노트를 지급하고, 돌려주려면 PG 관리자 화면에서 취소한 뒤 'PG 직접 취소 기록'을 남겨 주세요.",
   REFUND_STUCK:
-    "환불을 승인했지만 PG 결과가 오래 확정되지 않았습니다. 'PG 결과 조회'로 다시 물어 보세요. PG에서 직접 취소하지 마세요.",
+    "환불을 승인했지만 PG 결과가 오래 확정되지 않았습니다. 먼저 'PG 결과 조회'로 다시 물어 보세요. PG가 거절하면 '환불 실패'로 바뀝니다. PG사가 직접 취소해 줬다면 'PG 직접 취소 기록'으로 닫아 주세요.",
   REFUND_FAILED:
     "PG가 환불을 거절했습니다. 노트는 이미 회수됐고 돈은 돌아가지 않았습니다. PG 관리자 화면에서 직접 취소했다면 'PG 직접 취소 기록'을, 환불을 포기한다면 '노트 되돌리기'로 원상복구해 주세요.",
 };
@@ -321,7 +321,7 @@ export type PaymentAnomalyAction =
 export const PAYMENT_ANOMALY_ACTIONS: Record<PaymentAnomalyType, PaymentAnomalyAction[]> = {
   NOT_GRANTED: ["RETRY_FULFILLMENT"],
   IN_DOUBT: ["PG_INQUIRY"],
-  REFUND_STUCK: ["PG_INQUIRY"],
+  REFUND_STUCK: ["PG_INQUIRY", "RECORD_MANUAL_CANCEL"],
   PG_MISMATCH: ["ACCEPT_PG_CAPTURE", "RECORD_MANUAL_CANCEL"],
   REFUND_FAILED: ["RECORD_MANUAL_CANCEL", "RESTORE_CREDIT"],
 };

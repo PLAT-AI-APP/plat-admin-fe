@@ -52,13 +52,6 @@ export interface AiModelPingResult {
   pingedAt: string;
 }
 
-/** 응답 형식 하나의 기준 대화 한 턴 노트. */
-export interface FormatNoteEstimate {
-  responseFormat: string;
-  responseFormatName: string;
-  estimatedNotes: number;
-}
-
 /** 운영에서 사용 중인 모델 설정 */
 export interface AiModel {
   modelId: number;
@@ -82,9 +75,9 @@ export interface AiModel {
   effectivePriceMultiplier: number;
   /** 청구용 평균 캐시 비율(만분율, 7500 = 75%). 입력을 이 비율로 캐시 읽기 단가와 섞어 매긴다. */
   cacheRatioBps: number;
-  /** 응답 형식별 기준 대화 한 턴의 예상 노트. 단가표와 맞춰 보는 미리보기다. */
-  formatNoteEstimates: FormatNoteEstimate[];
-  /** 이 모델의 출력 상한. 응답 형식의 출력 상한(+생각 몫)이 이 선을 넘지 못한다. */
+  /** 과금 정책의 기준 대화 한 턴 예상 노트. 단가표와 맞춰 보는 미리보기다. */
+  estimatedNotes: number;
+  /** 이 모델의 출력 상한. 답의 출력 상한(+생각 몫)이 이 선을 넘지 못한다. */
   maxOutputTokens: number;
   temperature: number;
   memo: string;

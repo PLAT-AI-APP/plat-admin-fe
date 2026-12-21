@@ -90,23 +90,15 @@ const ModelPricingManager = () => {
         ),
     },
     {
-      key: "formatNoteEstimates",
+      key: "estimatedNotes",
       header: "예상 노트",
-      // 응답 형식별 기준 대화 한 턴. 실제 차감은 쓴 토큰만큼이라 대화 길이에 따라 다르다.
-      render: (model) =>
-        model.formatNoteEstimates.length === 0 ? (
-          <span className="body-5 text-font-2">-</span>
-        ) : (
-          <TableCellStack
-            primary={model.formatNoteEstimates
-              .map(
-                (estimate) =>
-                  `${estimate.responseFormatName} ${formatWithCommas(estimate.estimatedNotes)}`,
-              )
-              .join(" · ")}
-            secondary={`k ${model.effectivePriceMultiplier.toFixed(4)}${model.priceMultiplierBps === null ? "" : " (덮어씀)"} · 캐시 ${model.cacheRatioBps / 100}%`}
-          />
-        ),
+      // 과금 정책의 기준 대화 한 턴. 실제 차감은 쓴 토큰만큼이라 대화 길이에 따라 다르다.
+      render: (model) => (
+        <TableCellStack
+          primary={formatWithCommas(model.estimatedNotes)}
+          secondary={`k ${model.effectivePriceMultiplier.toFixed(4)}${model.priceMultiplierBps === null ? "" : " (덮어씀)"} · 캐시 ${model.cacheRatioBps / 100}%`}
+        />
+      ),
     },
     {
       key: "price",
